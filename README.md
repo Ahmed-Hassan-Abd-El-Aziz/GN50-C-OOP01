@@ -1,5 +1,13 @@
 # GN50-C#OOP01
 
+## Source
+
+OOP Assignment 01
+
+## What this assignment covers
+
+The starting point of the Smart Delivery project: Shipment, DeliveryCenter and DeliveryAddress as structs, with validation, constructor overloading, an EstimatedCost property, UpdateDeliveryFee, PrintShipment, a twenty-slot private array, and indexers by position and by tracking code.
+
 **The answers are on the `Assignment` branch.** `main` holds the project scaffolding only;
 the pull request from `Assignment` into `Dev` is where the review happens.
 
