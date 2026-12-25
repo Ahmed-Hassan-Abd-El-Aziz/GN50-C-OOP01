@@ -29,6 +29,48 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 2 - Create a Shipment struct
+    // 2.Ceate a Shipment struct The struct should contain the following private fields: ●
+    // TrackingCode ● Description ● Weight ● DeliveryFee It should also contain a public property: ●
+    // Destination (DeliveryAddress) Apply proper encapsulation using public properties with the
+    // following validation rules: ● TrackingCode cannot be null, empty, or whitespace. ●
+    // Description cannot be null, empty, or whitespace. ● Weight must be greater than 0. ●
+    // DeliveryFee must be greater than 0. ● If an invalid value is assigned, keep the previous
+    // valid value. Add the following properties: ● TrackingCode: read-only from outside the struct.
+    // ● Description: read/write property with validation. ● Weight: read/write property with
+    // validation. ● DeliveryFee: public getter and private setter. ● Destination: public read/write
+    // property. ● EstimatedCost: a calculated property that returns: DeliveryFee + (Weight × 5) The
+    // EstimatedCost value must be calculated when requested and must not be stored in a separate
+    // field
+    public struct Shipment
+    {
+        private string _trackingCode;
+        private string _description;
+        private decimal _weight;
+        private decimal _deliveryFee;
+
+        public string TrackingCode => _trackingCode;   // read-only from outside
+
+        public string Description
+        {
+            get => _description;
+            set { if (!string.IsNullOrWhiteSpace(value)) _description = value; }
+        }
+
+        public decimal Weight
+        {
+            get => _weight;
+            set { if (value > 0) _weight = value; }
+        }
+
+        public decimal DeliveryFee
+        {
+            get => _deliveryFee;
+            set { if (value > 0) _deliveryFee = value; }
+        }
+
+        public DeliveryAddress Destination { get; set; }
+
     }
 
     private static decimal ReadDecimal(string prompt)
