@@ -124,6 +124,66 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 5 - Create a DeliveryCenter struct
+    // 5. Create a DeliveryCenter struct Note: For this assignment, implement DeliveryCenter as a
+    // struct. In the next assignment, after learning Classes and Inheritance, you will refactor it
+    // into a class. The DeliveryCenter struct should store up to 10 shipments using a private
+    // Shipment[] array. Add an integer indexer: ● Returns the shipment at the given position. ●
+    // Allows replacing a shipment. ● If the index is invalid, the getter returns default. ● If the
+    // index is invalid while setting, do nothing. Add a string indexer: ● Returns the first
+    // shipment with the matching tracking code. ● Returns default if no matching shipment is found.
+    // Add Method named AddShipment: ● Adds the shipment to the first available position. ● Returns
+    // true if the shipment was added successfully. ● Returns false if the delivery center is full
+    public struct DeliveryCenter
+    {
+        private const int Capacity = 20;
+        private Shipment[] _shipments;
+        private int _count;
+
+        public DeliveryCenter(string centerName)
+        {
+            CenterName = centerName;
+            _shipments = new Shipment[Capacity];
+            _count = 0;
+        }
+
+        public string CenterName { get; set; }
+
+        public int Count => _count;
+
+        public Shipment this[int index] => _shipments[index];
+
+        public Shipment this[string trackingCode]
+        {
+            get
+            {
+                for (int i = 0; i < _count; i++)
+                    if (_shipments[i].TrackingCode == trackingCode)
+                        return _shipments[i];
+                throw new KeyNotFoundException($"No shipment with tracking code {trackingCode}.");
+            }
+        }
+
+        public bool AddShipment(Shipment shipment)
+        {
+            if (_count >= Capacity)
+                return false;
+            _shipments[_count++] = shipment;
+            return true;
+        }
+
+        public void PrintAllShipments()
+        {
+            Console.WriteLine($"Center: {CenterName} ({_count} shipment(s))");
+            for (int i = 0; i < _count; i++)
+                _shipments[i].PrintShipment();
+        }
+    }
+    #endregion
+
+    static void Main(string[] args)
+    {
+
     }
 
     private static decimal ReadDecimal(string prompt)
