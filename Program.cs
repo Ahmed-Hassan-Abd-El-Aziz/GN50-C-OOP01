@@ -71,6 +71,39 @@ internal class Program
 
         public DeliveryAddress Destination { get; set; }
 
+        #region Requirement 2 - Add constructor overloading to Shipment
+        // 2.Add constructor overloading to Shipment: •The first constructor receives only
+        // trackingCode. • The first constructor uses default values: Description = "Unknown",
+        // Weight = 1, DeliveryFee = 50, and a default destination. •The second constructor receives
+        // trackingCode, description, weight, deliveryFee, and destination. •Each constructor must
+        // initialize the object with valid data.
+        public Shipment(string trackingCode)
+            : this(trackingCode, "Unnamed shipment", 1m, 1m, default)
+        {
+        }
+
+        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+            : this()
+        {
+            _trackingCode = string.Empty;
+            _description = string.Empty;
+            _weight = 0m;
+            _deliveryFee = 0m;
+            TrackingCodeInit(trackingCode);
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+            Destination = destination;
+        }
+
+        private void TrackingCodeInit(string trackingCode)
+        {
+            if (string.IsNullOrWhiteSpace(trackingCode))
+                throw new ArgumentException("Tracking code cannot be empty.");
+            _trackingCode = trackingCode;
+        }
+        #endregion
+
     }
 
     private static decimal ReadDecimal(string prompt)
