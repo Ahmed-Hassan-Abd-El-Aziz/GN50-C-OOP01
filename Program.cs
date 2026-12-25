@@ -101,6 +101,25 @@ internal class Program
             _trackingCode = trackingCode;
         }
         #endregion
+        #region Requirement 3 - Add the following methods to Shipment
+        // 3.Add the following methods to Shipment: •UpdateDeliveryFee(decimal newFee): updates the
+        // fee only when newFee is greater than 0. •PrintShipment(): prints all shipment
+        // information, including the estimated cost.
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+                _deliveryFee = newFee;
+        }
+
+        public decimal EstimatedCost() => _deliveryFee + (_weight * 5);
+
+        public void PrintShipment()
+        {
+            Console.WriteLine($"  {TrackingCode} | {Description} | {Weight} kg | fee {DeliveryFee:N2} | cost {EstimatedCost():N2} | {Destination.GetFullAddress()}");
+        }
+        #endregion
+    }
+    #endregion
 
 
     }
