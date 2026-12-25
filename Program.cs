@@ -179,6 +179,57 @@ internal class Program
 
     static void Main(string[] args)
     {
+        #region Requirement 6 - Main
+        // 6. In Main, build a Console Application that does the following: a)a. Create a
+        // DeliveryCenter. b)b. Read data for three shipments from the user. c)c. Create each
+        // Shipment and add it to the DeliveryCenter. d)d. Print the three shipments using the
+        // integer indexer. e)e. Ask the user to enter a tracking code. f) f. Search for the
+        // shipment using the string indexer. g)g. Print the shipment if found; otherwise
+        // print:Shipment not found. h)Demonstrate the DeliveryAddress struct copy behavior.
+        // Expected Output (Example) :
+        {
+            Console.Write("Delivery center name: ");
+            var center = new DeliveryCenter(Console.ReadLine() ?? "Center");
+
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"\nShipment {i}");
+                Console.Write("  Tracking code: ");
+                string code = Console.ReadLine() ?? string.Empty;
+                Console.Write("  Description: ");
+                string description = Console.ReadLine() ?? string.Empty;
+                decimal weight = ReadDecimal("  Weight (kg): ");
+                decimal fee = ReadDecimal("  Delivery fee: ");
+                Console.Write("  City: ");
+                string city = Console.ReadLine() ?? string.Empty;
+                Console.Write("  Street: ");
+                string street = Console.ReadLine() ?? string.Empty;
+                int building = (int)ReadDecimal("  Building number: ");
+
+                center.AddShipment(new Shipment(code, description, weight, fee, new DeliveryAddress(city, street, building)));
+            }
+
+            Console.WriteLine();
+            center.PrintAllShipments();
+
+            Console.Write("\nSearch by tracking code: ");
+            string search = Console.ReadLine() ?? string.Empty;
+            try
+            {
+                center[search].PrintShipment();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+            Console.WriteLine("\nStruct copy behaviour: a copy keeps its own values.");
+            Shipment original = center[0];
+            Shipment copy = original;
+            copy.UpdateDeliveryFee(99m);
+            Console.WriteLine($"original fee {original.DeliveryFee}, copy fee {copy.DeliveryFee}");
+        }
+        #endregion
 
 
     }
